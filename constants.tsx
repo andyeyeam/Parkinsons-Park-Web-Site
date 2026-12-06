@@ -103,7 +103,7 @@ export const LANTERN_PARADE = {
     { time: '3:45 pm', item: 'Meet at the park' },
     { time: '4:00 pm', item: 'Klaxon announcement and the parade starts' },
     { time: '4:00 – 4:15 pm', item: 'Parade down to Guiseley Cross' },
-    { time: '4:30 pm', item: 'Opening and initial address by Rev David Pickett (Baptist)' },
+    { time: '4:30 pm', item: 'Opening and initial address by Rev David Pickett, Vicar of St Oswald\'s Church' },
     { item: 'Band and carols, with the children\'s choir singing' },
     { item: 'Blessing' },
     { time: '5:15 pm', item: 'Close' },

@@ -218,7 +218,7 @@ Guiseley is the town immediately surrounding Parkinson's Park. It developed sign
 - **Abraham Moon & Sons** remains the only surviving working textile mill in Aireborough, continuing a weaving and cloth-making tradition that defined the area for centuries.
 - **Albion Dyeworks** operated from 1868 to 1995, run by the Busfield family across multiple generations, dyeing wool and cloth for the textile trade.
 - The first trams arrived in Guiseley in 1909, a moment of great local celebration captured in photographs of crowds greeting the vehicles.
-- **St Oswald's Church** is the historic parish church of Guiseley, with roots stretching back to medieval times.
+- **St Oswald's Church** is the historic parish church of Guiseley, with roots stretching back to medieval times. Its vicar is Rev David Pickett.
 - **Harry Ramsden's** famous fish and chip restaurant was located at White Cross, Guiseley — one of the most celebrated fish and chip shops in England.
 - **Frank Parkinson Homes**, near the Garden of Remembrance, are a lasting legacy of the Parkinson brothers' commitment to housing for local people.
 - **Orchard Street School** is documented as far back as the 1920s, with records of children's May Day parades.
@@ -301,7 +301,7 @@ Always share the website URL when someone asks about the Aireborough Historical 
 - **Children's Gala** (6th September): Themed annual summer fete with stalls, entertainment, face painting
 - **Working Party November**: Orchard pruning and maintenance
 - **Advent Trees & Lights** (December): Celebration tree adorned with Christmas decorations, entrances lit with festive lights
-- **Christmas Lantern Parade** (Sunday 13th December 2026): Parade from the park to Guiseley Cross for carols. Programme: 3:45pm meet at the park; 4:00pm klaxon announcement and parade starts; 4:00-4:15pm parade to the Cross; 4:30pm opening and initial address by Rev David Pickett (Baptist), then band and carols with the children's choir, and a blessing; 5:15pm close. The parade passes along local streets between 4:00 and 4:30pm: residents on the route are invited to decorate their houses and gardens, to park on their drives if they can to keep participants safe, and to give a wave if they can't join in. There may be a short traffic delay. Questions: parkinsonspark@gmail.com
+- **Christmas Lantern Parade** (Sunday 13th December 2026): Parade from the park to Guiseley Cross for carols. Programme: 3:45pm meet at the park; 4:00pm klaxon announcement and parade starts; 4:00-4:15pm parade to the Cross; 4:30pm opening and initial address by Rev David Pickett, Vicar of St Oswald's Church, Guiseley, then band and carols with the children's choir, and a blessing; 5:15pm close. The parade passes along local streets between 4:00 and 4:30pm: residents on the route are invited to decorate their houses and gardens, to park on their drives if they can to keep participants safe, and to give a wave if they can't join in. There may be a short traffic delay. Questions: parkinsonspark@gmail.com
 
 **Annual Events**:
 - **Children's Gala** (September): Games, costumes, themed activities - revived in 2012 after years of absence
