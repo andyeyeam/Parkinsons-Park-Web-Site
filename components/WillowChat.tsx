@@ -100,7 +100,7 @@ const WillowChat: React.FC = () => {
       });
 
       const response = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=${apiKey}`,
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`,
         {
           method: 'POST',
           headers: {
@@ -115,7 +115,7 @@ const WillowChat: React.FC = () => {
               temperature: 0.7,
               topK: 40,
               topP: 0.95,
-              maxOutputTokens: 1024,
+              maxOutputTokens: 2048,
             },
             safetySettings: [
               {
@@ -145,9 +145,15 @@ const WillowChat: React.FC = () => {
       }
 
       const data = await response.json();
+      // Newer models may split a reply into several parts (and include thought parts); keep only the answer text
+      const parts: { text?: string; thought?: boolean }[] = data.candidates?.[0]?.content?.parts ?? [];
+      const replyText = parts.filter(p => p.text && !p.thought).map(p => p.text).join('').trim();
+      if (!replyText) {
+        throw new Error('Willow did not return an answer.');
+      }
       const assistantMessage: Message = {
         role: 'assistant',
-        content: data.candidates[0].content.parts[0].text,
+        content: replyText,
         timestamp: new Date()
       };
 
