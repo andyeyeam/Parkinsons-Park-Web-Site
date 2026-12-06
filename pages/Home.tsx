@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, X, Sparkles, MapPin } from 'lucide-react';
+import { ArrowRight, X, Sparkles, MapPin, Snowflake } from 'lucide-react';
+import { LANTERN_PARADE } from '../constants';
+import lanternParadeImage from '../src/assets/images/lantern-parade.jpg';
 import historyCardImage from '../src/assets/images/driver-gravestone.jpg';
 import ecologyCardImage from '../src/assets/images/ecology-bluebells.jpg';
 import geologyCardImage from '../src/assets/images/guiseley-gap-formation.jpg';
@@ -16,6 +18,11 @@ const Home: React.FC = () => {
   const [showDonateDialog, setShowDonateDialog] = useState(false);
   const [showJoinFriendsDialog, setShowJoinFriendsDialog] = useState(false);
   const { downloadState, initiateDownload, closeDialog } = useDownload();
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const paradeUpcoming = new Date(LANTERN_PARADE.date) >= today;
+  const paradeHighlights = LANTERN_PARADE.programme.filter(p => p.time && ['3:45 pm', '4:00 pm', '4:30 pm'].includes(p.time));
 
   return (
     <div className="space-y-24 pb-24">
@@ -95,6 +102,38 @@ const Home: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* Lantern Parade highlight (hidden once the parade has passed) */}
+      {paradeUpcoming && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8">
+          <div className="bg-white rounded-3xl border border-stone-100 shadow-xl overflow-hidden grid grid-cols-1 md:grid-cols-5">
+            <div className="md:col-span-2 relative min-h-[14rem]">
+              <img src={lanternParadeImage} alt="Lanterns at a previous Parkinson's Park Lantern Parade" className="absolute inset-0 w-full h-full object-cover" />
+            </div>
+            <div className="md:col-span-3 p-8 md:p-10">
+              <div className="text-red-700 text-xs font-black tracking-widest uppercase flex items-center gap-2 mb-3">
+                <Snowflake className="w-4 h-4" /> Festive Event · Coming Up
+              </div>
+              <h2 className="text-3xl md:text-4xl font-bold text-red-700 leading-tight">Christmas Lantern Parade</h2>
+              <p className="text-xl font-bold text-orange-600 mt-1 mb-4">{LANTERN_PARADE.dateLabel}</p>
+              <p className="text-stone-600 leading-relaxed mb-6">
+                Bring a lantern and join us as we parade from the park down to Guiseley Cross for carols with the band and children's choir.
+              </p>
+              <div className="flex flex-wrap gap-3 mb-6">
+                {paradeHighlights.map(p => (
+                  <div key={p.time} className="bg-orange-50 border border-orange-100 rounded-2xl px-4 py-2">
+                    <div className="text-xs font-black uppercase tracking-wider text-orange-600">{p.time}</div>
+                    <div className="text-sm text-stone-700">{p.item}</div>
+                  </div>
+                ))}
+              </div>
+              <Link to="/events#lantern-parade" className="inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white px-6 py-3 rounded-full font-bold transition-all shadow-md">
+                Full programme &amp; route info <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Feature Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

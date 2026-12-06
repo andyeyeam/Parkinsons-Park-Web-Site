@@ -301,7 +301,7 @@ Always share the website URL when someone asks about the Aireborough Historical 
 - **Children's Gala** (6th September): Themed annual summer fete with stalls, entertainment, face painting
 - **Working Party November**: Orchard pruning and maintenance
 - **Advent Trees & Lights** (December): Celebration tree adorned with Christmas decorations, entrances lit with festive lights
-- **Christmas Lantern Parade** (13th December): Parade from the park to Guiseley Cross for carols with brass band
+- **Christmas Lantern Parade** (Sunday 13th December 2026): Parade from the park to Guiseley Cross for carols. Programme: 3:45pm meet at the park; 4:00pm klaxon announcement and parade starts; 4:00-4:15pm parade to the Cross; 4:30pm opening and initial address by Rev David Pickett (Baptist), then band and carols with the children's choir, and a blessing; 5:15pm close. The parade passes along local streets between 4:00 and 4:30pm: residents on the route are invited to decorate their houses and gardens, to park on their drives if they can to keep participants safe, and to give a wave if they can't join in. There may be a short traffic delay. Questions: parkinsonspark@gmail.com
 
 **Annual Events**:
 - **Children's Gala** (September): Games, costumes, themed activities - revived in 2012 after years of absence

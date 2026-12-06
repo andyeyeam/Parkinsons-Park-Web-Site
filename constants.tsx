@@ -82,12 +82,41 @@ export const MOCK_EVENTS: ParkEvent[] = [
     id: '9',
     title: 'Christmas Lantern Parade',
     date: '2026-12-13',
-    time: '13th December',
-    description: 'Parade with us as we congregate at the park and walk down to the Guiseley Cross for Carols with a brass band, cakes and a magical Christmassy event.',
+    time: 'Sunday 13th December, from 3:45pm',
+    description: 'Bring a lantern and parade with us from the park down to Guiseley Cross for carols with the band and children\'s choir — a magical, Christmassy start to the festive season.',
     type: 'family',
     imageUrl: lanternParadeImage
   }
 ];
+
+export interface ProgrammeItem {
+  time?: string;
+  item: string;
+}
+
+/** Details for the 2026 Christmas Lantern Parade, shared by the Home and Events pages. */
+export const LANTERN_PARADE = {
+  eventId: '9',
+  date: '2026-12-13',
+  dateLabel: 'Sunday 13th December 2026',
+  programme: [
+    { time: '3:45 pm', item: 'Meet at the park' },
+    { time: '4:00 pm', item: 'Klaxon announcement and the parade starts' },
+    { time: '4:00 – 4:15 pm', item: 'Parade down to Guiseley Cross' },
+    { time: '4:30 pm', item: 'Opening and initial address by Rev David Pickett (Baptist)' },
+    { item: 'Band and carols, with the children\'s choir singing' },
+    { item: 'Blessing' },
+    { time: '5:15 pm', item: 'Close' },
+  ] as ProgrammeItem[],
+  routeNotes: [
+    'The parade will come down local streets between 4:00 and 4:30pm on its way to Guiseley.',
+    'Live on the route? Decorating your house and garden makes it even more festive, as some residents have done in previous years.',
+    'If you have a drive, please park your car on it during the parade to help keep everyone safe.',
+    'There may be a short delay to traffic as we pass. Thank you for your patience.',
+    'Can\'t join us? Give us a wave as we go by!',
+  ],
+  contactEmail: 'parkinsonspark@gmail.com',
+};
 
 export const VOLUNTEER_ROLES: VolunteerRole[] = [
   {

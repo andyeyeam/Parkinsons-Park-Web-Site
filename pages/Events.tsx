@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Calendar as CalendarIcon, Clock, MapPin, Search, Filter, X } from 'lucide-react';
-import { MOCK_EVENTS } from '../constants';
+import { Calendar as CalendarIcon, Clock, MapPin, Search, Filter, X, Snowflake, Mail, Home as HomeIcon } from 'lucide-react';
+import { MOCK_EVENTS, LANTERN_PARADE } from '../constants';
 
 const Events: React.FC = () => {
   const [filter, setFilter] = useState('all');
@@ -49,6 +49,10 @@ const Events: React.FC = () => {
   });
 
   const pastCount = MOCK_EVENTS.filter(e => isPast(e.date)).length;
+
+  // While the Lantern Parade is upcoming, show it as a featured panel instead of a grid card
+  const parade = filteredEvents.find(e => e.id === LANTERN_PARADE.eventId && !isPast(e.date));
+  const gridEvents = parade ? filteredEvents.filter(e => e !== parade) : filteredEvents;
 
   // Common fallback for when direct URLs (like Google Photos shares) don't resolve as raw images
   const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
@@ -106,8 +110,72 @@ const Events: React.FC = () => {
         </div>
       </div>
 
+      {parade && (
+        <section id="lantern-parade" className="scroll-mt-24 mb-12 bg-white rounded-[2.5rem] border border-stone-100 shadow-sm overflow-hidden">
+          <div className="grid grid-cols-1 lg:grid-cols-5">
+            <div className="lg:col-span-2 relative min-h-[16rem]">
+              <img
+                src={parade.imageUrl}
+                alt={parade.title}
+                onError={handleImageError}
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+              <div className="absolute top-6 left-6 bg-white/95 backdrop-blur px-4 py-2 rounded-full shadow-lg text-red-700 text-xs font-black tracking-widest uppercase flex items-center gap-2">
+                <Snowflake className="w-4 h-4" /> Festive Event
+              </div>
+            </div>
+            <div className="lg:col-span-3 p-8 md:p-12">
+              <h2 className="text-3xl md:text-4xl font-bold text-red-700 leading-tight">{parade.title}</h2>
+              <p className="text-xl font-bold text-orange-600 mt-2 mb-6">{LANTERN_PARADE.dateLabel}</p>
+              <p className="text-stone-600 leading-relaxed mb-8">{parade.description}</p>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                  <h3 className="text-lg font-bold text-stone-900 mb-4 flex items-center gap-2">
+                    <Clock className="w-5 h-5 text-emerald-600" /> Programme
+                  </h3>
+                  <ol className="relative border-l-2 border-orange-200 ml-2 space-y-4">
+                    {LANTERN_PARADE.programme.map((step, i) => (
+                      <li key={i} className="pl-5 relative">
+                        <span className="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-orange-500 ring-4 ring-white" />
+                        {step.time && (
+                          <div className="text-xs font-black uppercase tracking-wider text-orange-600">{step.time}</div>
+                        )}
+                        <div className="text-sm text-stone-700">{step.item}</div>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+                <div>
+                  <h3 className="text-lg font-bold text-stone-900 mb-4 flex items-center gap-2">
+                    <HomeIcon className="w-5 h-5 text-emerald-600" /> Along the route
+                  </h3>
+                  <ul className="space-y-3">
+                    {LANTERN_PARADE.routeNotes.map((note, i) => (
+                      <li key={i} className="text-sm text-stone-600 leading-relaxed flex gap-2">
+                        <span className="text-red-600 shrink-0">❄</span>
+                        <span>{note}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <div className="mt-8 pt-6 border-t border-stone-100 flex flex-col sm:flex-row sm:items-center gap-4 text-sm text-stone-500">
+                <span className="flex items-center gap-2">
+                  <MapPin className="w-4 h-4 text-emerald-600" /> Starts at Parkinson's Park, ends at Guiseley Cross
+                </span>
+                <a href={`mailto:${LANTERN_PARADE.contactEmail}`} className="flex items-center gap-2 text-emerald-700 font-bold hover:underline">
+                  <Mail className="w-4 h-4" /> Questions? {LANTERN_PARADE.contactEmail}
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-        {filteredEvents.map(event => {
+        {gridEvents.map(event => {
           const past = isPast(event.date);
           return (
           <div key={event.id} className={`rounded-[2.5rem] border shadow-sm overflow-hidden flex flex-col transition-all group animate-in fade-in slide-in-from-bottom-4 duration-500 ${past ? 'bg-stone-50 border-stone-200 opacity-75' : 'bg-white border-stone-100 hover:shadow-2xl'}`}>

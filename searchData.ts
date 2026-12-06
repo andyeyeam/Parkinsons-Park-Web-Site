@@ -113,8 +113,8 @@ export const searchData: SearchResult[] = [
   },
   {
     title: "Lantern Parade",
-    description: "Magical community evening parade starting in the park and concluding at Guiseley Cross.",
-    path: "/events",
+    description: "Christmas Lantern Parade, Sunday 13th December 2026: meet at the park at 3:45pm and parade to Guiseley Cross for carols.",
+    path: "/events#lantern-parade",
     category: "Events"
   },
 
